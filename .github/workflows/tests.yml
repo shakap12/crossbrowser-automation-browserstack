@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: "TestNG suite (local | smoke | browserstack)"
-        default: browserstack
+        description: "TestNG suite (browserstack-smoke | browserstack | smoke | local)"
+        default: browserstack-smoke
         required: true
 
 concurrency:
@@ -73,7 +73,7 @@ jobs:
           cache: maven
       - name: Run on BrowserStack
         if: steps.creds.outputs.present == 'true'
-        run: mvn -B -ntp test -Dsuite=${{ github.event.inputs.suite || 'browserstack' }} -Drun.on=browserstack
+        run: mvn -B -ntp test -Dsuite=${{ github.event.inputs.suite || 'browserstack-smoke' }} -Drun.on=browserstack
       - name: Upload reports
         if: always() && steps.creds.outputs.present == 'true'
         uses: actions/upload-artifact@v5

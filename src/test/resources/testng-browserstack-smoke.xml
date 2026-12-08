@@ -1,0 +1,98 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- BrowserStack smoke run (5 key tests x 11 combos = 55 sessions, saves trial minutes): one <test> per real browser/OS/device, run in parallel.
+     thread-count = number of parallel sessions your BrowserStack plan allows. -->
+<suite name="DemoShop - BrowserStack Smoke" parallel="tests" thread-count="5">
+    <parameter name="runOn" value="browserstack"/>
+    <listeners>
+        <listener class-name="com.shakap.qa.listeners.TestListener"/>
+        <listener class-name="com.shakap.qa.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="Win11 Chrome">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="os" value="Windows"/>
+        <parameter name="osVersion" value="11"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="Win11 Edge">
+        <parameter name="browser" value="edge"/>
+        <parameter name="os" value="Windows"/>
+        <parameter name="osVersion" value="11"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="Win11 Firefox">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="os" value="Windows"/>
+        <parameter name="osVersion" value="11"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="Win10 Chrome-1">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="os" value="Windows"/>
+        <parameter name="osVersion" value="10"/>
+        <parameter name="browserVersion" value="latest-1"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="Win10 Firefox-1">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="os" value="Windows"/>
+        <parameter name="osVersion" value="10"/>
+        <parameter name="browserVersion" value="latest-1"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="macOS Sonoma Safari">
+        <parameter name="browser" value="safari"/>
+        <parameter name="os" value="OS X"/>
+        <parameter name="osVersion" value="Sonoma"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="macOS Ventura Safari">
+        <parameter name="browser" value="safari"/>
+        <parameter name="os" value="OS X"/>
+        <parameter name="osVersion" value="Ventura"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="macOS Sonoma Chrome">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="os" value="OS X"/>
+        <parameter name="osVersion" value="Sonoma"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="macOS Sonoma Firefox">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="os" value="OS X"/>
+        <parameter name="osVersion" value="Sonoma"/>
+        <parameter name="browserVersion" value="latest"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="iPhone 15 Safari">
+        <parameter name="browser" value="safari"/>
+        <parameter name="deviceName" value="iPhone 15"/>
+        <parameter name="osVersion" value="17"/>
+        <parameter name="realMobile" value="true"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+    <test name="Galaxy S23 Chrome">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="deviceName" value="Samsung Galaxy S23"/>
+        <parameter name="osVersion" value="13.0"/>
+        <parameter name="realMobile" value="true"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+</suite>
