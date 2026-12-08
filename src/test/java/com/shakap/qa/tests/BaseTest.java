@@ -61,9 +61,11 @@ public abstract class BaseTest {
                 "browserstack".equalsIgnoreCase(resolve("run.on", runOn, "local")),
                 resolve("browser", browser, "chrome"),
                 resolve("browser.version", browserVersion, "latest"),
-                resolve("os", os, "Windows"),
-                resolve("os.version", osVersion, "11"),
-                resolve("device.name", deviceName, null));
+                // "target." prefix: plain os / os.version clash with the JVM's own os.version property and the
+                // Windows OS env var, which silently sent "Windows 10.0" to BrowserStack.
+                resolve("target.os", os, "Windows"),
+                resolve("target.os.version", osVersion, "11"),
+                resolve("target.device", deviceName, null));
         String session = method.getDeclaringClass().getSimpleName() + "." + method.getName();
         LOG.info("[{}] starting {}", target.label(), session);
         DriverManager.start(target, session);

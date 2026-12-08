@@ -25,7 +25,7 @@ To debug a failure:
 5. **Network logs**: check for a failed or slow request (4xx/5xx, CORS, a resource blocked on this OS). If every
    request to your host fails, the tunnel is not being used (see §2.4).
 6. Reproduce it with that one combination only: comment out the other `<test>` blocks in `testng-browserstack.xml`,
-   or run `mvn test -Dsuite=local -Drun.on=browserstack -Dbrowser=safari -Dos="OS X" -Dos.version=Sonoma`.
+   or run `mvn test -Dsuite=local -Drun.on=browserstack -Dbrowser=safari -Dtarget.os="OS X" -Dtarget.os.version=Sonoma`.
 
 ## 2. Problems that only happen on some browsers, and how this framework handles them
 
@@ -79,6 +79,15 @@ raised for a slow environment without code changes.
 ### 2.7 Firefox: window size and headless
 `--window-size` is a Chrome/Edge flag that Firefox ignores. The factory sets the size through
 `driver.manage().window().setSize()` for every desktop browser, so the layout breakpoints are the same everywhere.
+
+### 2.8 Every session refused: "OS and OS Version not supported" (found on the first BrowserStack run)
+**Symptom:** the tunnel started, but no session was created on any platform. Selenium only said "Could not start a
+new session". The cause was in the `Caused by` section of `target/surefire-reports/*.txt`.
+**Cause:** the override for the OS version was read from `-Dos.version`, and Java always sets `os.version` itself
+(`10.0` on Windows, the kernel version on Linux). Windows also sets an `OS=Windows_NT` environment variable. So
+"Windows 10.0" was requested instead of "Windows 11".
+**Fix:** the overrides are now `-Dtarget.os`, `-Dtarget.os.version` and `-Dtarget.device`. Lesson: never name your own
+settings after a JVM system property or a common environment variable.
 
 ## 3. Checklist for a new browser-only failure
 
