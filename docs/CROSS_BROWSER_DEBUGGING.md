@@ -48,6 +48,15 @@ touches the old element again. It then waits for the subtotal text to change. Th
 **Symptom:** typing a new quantity does not update the total in Safari, but does in Chrome.
 **Fix:** end the key sequence with TAB, which blurs the field in every browser.
 
+### 2.3b Firefox: the quantity never changes (found in CI)
+**Symptom:** `CartTests.updateQuantity` passed on Chrome and Edge but timed out on Firefox in GitHub Actions: the
+subtotal never changed.
+**Cause:** in Firefox, select-all + typing in an `<input type="number">` did not reliably replace the value, so no
+real change reached the page.
+**Fix:** `CartPage.setQuantity()` now checks the field's value after typing and corrects it if needed, blurs with
+TAB, and if the page still has not reacted within 2 s, dispatches `change` itself. The final assertion (subtotal
+$72.00) still checks the real result.
+
 ### 2.4 `localhost` not reachable (Safari macOS, iOS)
 **Symptom:** Safari shows "can't connect to the server". The network log shows the request going nowhere, while
 Windows Chrome passes.

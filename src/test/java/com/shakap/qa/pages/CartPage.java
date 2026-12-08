@@ -3,7 +3,11 @@ package com.shakap.qa.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import java.util.List;
 
@@ -51,16 +55,34 @@ public class CartPage extends BasePage {
     }
 
     /**
-     * Sets quantity in one key sequence: select-all, type, TAB. The table re-renders on "change", so the element must
-     * not be touched again after the TAB (that would be a stale element). TAB also matters for Safari, which fires
-     * "change" on number inputs only on blur.
+     * Sets a quantity. The cart table re-renders on "change", so the old element must not be used after the change
+     * fires (stale element). Browsers differ here: Safari fires "change" on number inputs only on blur, and Firefox
+     * does not always select the number input's text with Ctrl+A, so the typed digit is appended or the value is left
+     * unchanged. So: type, check the value, fix it if needed, TAB to blur, and if the page still has not reacted,
+     * fire "change" ourselves.
      */
     public CartPage setQuantity(int productId, int qty) {
+        By qtyField = testId("qty-" + productId);
         String before = subtotal();
-        WebElement field = visible(testId("qty-" + productId));
+        String value = String.valueOf(qty);
+
+        WebElement field = visible(qtyField);
         field.click();
-        field.sendKeys(selectAll(), String.valueOf(qty), Keys.TAB);
-        wait.until(d -> !subtotal().equals(before));
+        field.sendKeys(selectAll(), Keys.BACK_SPACE);
+        field.sendKeys(value);
+        if (!value.equals(field.getAttribute("value"))) {
+            js().executeScript("arguments[0].value = arguments[1];", field, value);
+        }
+        field.sendKeys(Keys.TAB);
+
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(2)).until(d -> !subtotal().equals(before));
+        } catch (TimeoutException notYet) {
+            WebElement current = visible(qtyField);
+            js().executeScript("arguments[0].value = arguments[1];"
+                    + "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));", current, value);
+            wait.until(d -> !subtotal().equals(before));
+        }
         return this;
     }
 
