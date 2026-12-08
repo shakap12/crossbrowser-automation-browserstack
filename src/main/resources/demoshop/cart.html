@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoShop - Cart</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body data-page="cart">
+<header></header>
+<main>
+  <div class="card">
+    <h2>Your cart</h2>
+    <table><thead><tr><th>Item</th><th>Price</th><th>Qty</th><th></th></tr></thead>
+      <tbody id="cart-body" data-test="cart-body"></tbody></table>
+    <p>Subtotal: <b id="cart-subtotal" data-test="cart-subtotal"></b></p>
+    <div class="actions">
+      <button class="secondary" id="continue-shopping" data-test="continue-shopping">Continue shopping</button>
+      <button class="primary" id="checkout" data-test="checkout">Checkout</button>
+    </div>
+  </div>
+</main>
+</body></html>

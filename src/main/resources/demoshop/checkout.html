@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoShop - Checkout</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body data-page="checkout">
+<header></header>
+<main>
+  <div class="card" style="max-width:480px;margin:auto">
+    <h2>Checkout: your information</h2>
+    <form id="checkout-form" data-test="checkout-form" novalidate>
+      <label for="first-name">First name</label><input id="first-name" data-test="first-name" autocomplete="given-name">
+      <label for="last-name">Last name</label><input id="last-name" data-test="last-name" autocomplete="family-name">
+      <label for="postal-code">Postal code</label><input id="postal-code" data-test="postal-code" autocomplete="postal-code">
+      <div class="error" id="checkout-error" data-test="checkout-error" style="display:none" role="alert"></div>
+      <div class="actions">
+        <button type="button" class="secondary" id="cancel" data-test="cancel">Cancel</button>
+        <button type="submit" class="primary" id="continue" data-test="continue">Continue</button>
+      </div>
+    </form>
+  </div>
+</main>
+</body></html>

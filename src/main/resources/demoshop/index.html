@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoShop - Login</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body data-page="login">
+<main>
+  <div class="card login">
+    <h1>DemoShop</h1>
+    <form id="login-form" data-test="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" data-test="username" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" data-test="password" autocomplete="current-password">
+      <button type="submit" class="primary full" id="login-button" data-test="login-button">Log in</button>
+      <div class="error" id="login-error" data-test="login-error" style="display:none" role="alert"></div>
+    </form>
+    <p style="font-size:13px;color:#6b7280;margin-top:18px">Test users: <b>demo_user</b>, <b>locked_user</b> &middot; password <b>Passw0rd!</b></p>
+  </div>
+</main>
+</body></html>

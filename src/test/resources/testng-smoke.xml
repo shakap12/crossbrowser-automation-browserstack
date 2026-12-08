@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke: the 5 most important journeys, used by the setup script and as a fast PR gate. -->
+<suite name="DemoShop - Smoke" parallel="methods" thread-count="4">
+    <listeners>
+        <listener class-name="com.shakap.qa.listeners.TestListener"/>
+        <listener class-name="com.shakap.qa.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="Smoke">
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.shakap.qa.tests"/></packages>
+    </test>
+</suite>

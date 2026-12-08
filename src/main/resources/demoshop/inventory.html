@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoShop - Products</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body data-page="inventory">
+<header></header>
+<main>
+  <h2 id="welcome" data-test="welcome"></h2>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search products or categories" data-test="search">
+    <select id="sort" data-test="sort">
+      <option value="default">Sort: Featured</option>
+      <option value="name-asc">Name (A to Z)</option>
+      <option value="name-desc">Name (Z to A)</option>
+      <option value="price-asc">Price (low to high)</option>
+      <option value="price-desc">Price (high to low)</option>
+    </select>
+  </div>
+  <p id="result-count" data-test="result-count"></p>
+  <div class="grid" id="product-grid" data-test="product-grid"></div>
+</main>
+</body></html>

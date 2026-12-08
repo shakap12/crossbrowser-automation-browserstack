@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoShop - Overview</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body data-page="overview">
+<header></header>
+<main>
+  <div class="card" style="max-width:560px;margin:auto">
+    <h2>Checkout: overview</h2>
+    <p>Ship to: <span id="ship-to" data-test="ship-to"></span></p>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="summary-body"></tbody></table>
+    <div class="totals">
+      <div><span>Subtotal</span><span id="subtotal" data-test="subtotal"></span></div>
+      <div><span>Tax (8%)</span><span id="tax" data-test="tax"></span></div>
+      <div class="grand"><span>Total</span><span id="total" data-test="total"></span></div>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="cancel" data-test="cancel">Cancel</button>
+      <button class="primary" id="finish" data-test="finish">Place order</button>
+    </div>
+  </div>
+</main>
+</body></html>
