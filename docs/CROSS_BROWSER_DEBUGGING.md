@@ -89,6 +89,18 @@ new session". The cause was in the `Caused by` section of `target/surefire-repor
 **Fix:** the overrides are now `-Dtarget.os`, `-Dtarget.os.version` and `-Dtarget.device`. Lesson: never name your own
 settings after a JVM system property or a common environment variable.
 
+### 2.9 Android real device: tapping "Continue" does nothing (Samsung Galaxy S23)
+**Symptom:** the checkout test passed on all 10 other combinations but timed out on the Galaxy S23, still on
+`checkout.html`. The BrowserStack text log showed every field filled correctly (`226010` read back) and the click
+returning success. The final screenshot showed the form filled, no validation error, and the keyboard closed.
+**Cause:** after typing the postal code, the soft keyboard was still open. The tap closed the keyboard first, the
+page re-flowed, and the tap landed where the button used to be. A first attempt that scrolled the button into view
+made it worse, because scrolling makes Android Chrome hide and show its address bar, which moves the layout again.
+**Fix:** on mobile targets, `BasePage.click()` blurs the focused field (closing the keyboard) and waits until the
+target's position stops changing before tapping. Buttons that navigate use `clickAndWaitForUrl()`, which checks that
+the URL really changed. If it did not, it clicks once with JavaScript and logs a warning, so a missed tap is visible
+in the logs instead of hidden. After the fix, the Galaxy S23 passed with real taps only, and the fallback never ran.
+
 ## 3. Checklist for a new browser-only failure
 
 - [ ] Does it fail on every run, or only some runs? (Retry the session. Only-some-runs points to timing; add a wait

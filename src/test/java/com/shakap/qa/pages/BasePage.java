@@ -1,6 +1,8 @@
 package com.shakap.qa.pages;
 
 import com.shakap.qa.config.Config;
+import com.shakap.qa.driver.BrowserTarget;
+import com.shakap.qa.driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
@@ -19,6 +21,8 @@ import java.util.List;
  * thing that keeps the same test stable on Chrome, Firefox and Safari, whose rendering speeds differ.
  */
 public abstract class BasePage {
+
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(BasePage.class);
 
     protected final WebDriver driver;
     protected final WebDriverWait wait;
@@ -52,6 +56,10 @@ public abstract class BasePage {
      * by a sticky header or an element still animating. We scroll it into view and fall back to a JS click.
      */
     protected void click(By by) {
+        BrowserTarget target = DriverManager.target();
+        if (target != null && target.isMobile()) {
+            settleMobileLayout(by);
+        }
         WebElement el = wait.until(ExpectedConditions.elementToBeClickable(by));
         try {
             el.click();
@@ -59,6 +67,26 @@ public abstract class BasePage {
             js().executeScript("arguments[0].scrollIntoView({block:'center'});", el);
             js().executeScript("arguments[0].click();", el);
         }
+    }
+
+    /**
+     * Real phones (found on a Samsung Galaxy S23): after typing, the soft keyboard is still open. A tap on a button
+     * first closes the keyboard, the page re-flows, and the tap lands where the button used to be, so nothing happens
+     * and no error is raised. Close the keyboard by blurring the focused field and wait until the target stops moving
+     * before tapping. (Scrolling it into view made things worse: Android Chrome then hides/shows its address bar.)
+     */
+    private void settleMobileLayout(By by) {
+        js().executeScript("if (document.activeElement && document.activeElement !== document.body) {"
+                + " document.activeElement.blur(); }");
+        Object[] last = {null};
+        wait.pollingEvery(Duration.ofMillis(250)).until(d -> {
+            Object rect = js().executeScript(
+                    "const r = arguments[0].getBoundingClientRect(); return r.top + ',' + r.left + ',' + innerHeight;",
+                    d.findElement(by));
+            boolean stable = rect.equals(last[0]);
+            last[0] = rect;
+            return stable;
+        });
     }
 
     /**
@@ -84,6 +112,23 @@ public abstract class BasePage {
     /** Ctrl+A, or Cmd+A on macOS / iOS. */
     protected CharSequence selectAll() {
         return Keys.chord(isMac() ? Keys.COMMAND : Keys.CONTROL, "a");
+    }
+
+    /**
+     * Click something that should navigate, and confirm it did. If a real tap lands on the wrong spot (a layout shift
+     * on a real mobile device), the URL does not change. Then click once with JavaScript and log a warning, so the
+     * fallback is visible in the logs instead of hiding a problem.
+     */
+    protected void clickAndWaitForUrl(By by, String urlFragment) {
+        click(by);
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.urlContains(urlFragment));
+        } catch (org.openqa.selenium.TimeoutException missed) {
+            LOG.warn("Click on {} did not navigate to '{}' (still on {}), retrying with a JS click", by, urlFragment,
+                    driver.getCurrentUrl());
+            js().executeScript("arguments[0].click();", driver.findElement(by));
+            waitForUrlContains(urlFragment);
+        }
     }
 
     protected String text(By by) {

@@ -43,7 +43,7 @@ public class OverviewPage extends BasePage {
     }
 
     public CompletePage placeOrder() {
-        click(FINISH);
+        clickAndWaitForUrl(FINISH, "complete");
         return new CompletePage(driver).waitUntilLoaded();
     }
 

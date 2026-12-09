@@ -30,7 +30,7 @@ public class CheckoutPage extends BasePage {
     }
 
     public OverviewPage continueToOverview() {
-        click(CONTINUE);
+        clickAndWaitForUrl(CONTINUE, "overview");
         return new OverviewPage(driver).waitUntilLoaded();
     }
 
@@ -45,7 +45,7 @@ public class CheckoutPage extends BasePage {
     }
 
     public CartPage cancel() {
-        click(CANCEL);
+        clickAndWaitForUrl(CANCEL, "cart");
         return new CartPage(driver).waitUntilLoaded();
     }
 }

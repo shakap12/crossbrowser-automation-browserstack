@@ -28,7 +28,7 @@ public class Header extends BasePage {
     }
 
     public CartPage openCart() {
-        click(CART);
+        clickAndWaitForUrl(CART, "cart");
         return new CartPage(driver).waitUntilLoaded();
     }
 

@@ -91,12 +91,12 @@ public class CartPage extends BasePage {
     }
 
     public CheckoutPage checkout() {
-        click(CHECKOUT);
+        clickAndWaitForUrl(CHECKOUT, "checkout");
         return new CheckoutPage(driver).waitUntilLoaded();
     }
 
     public InventoryPage continueShopping() {
-        click(CONTINUE);
+        clickAndWaitForUrl(CONTINUE, "inventory");
         return new InventoryPage(driver).waitUntilLoaded();
     }
 }

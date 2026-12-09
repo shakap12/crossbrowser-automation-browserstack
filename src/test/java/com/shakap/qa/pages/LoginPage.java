@@ -31,7 +31,8 @@ public class LoginPage extends BasePage {
     }
 
     public InventoryPage loginAs(String user, String password) {
-        enterCredentials(user, password).submit();
+        enterCredentials(user, password);
+        clickAndWaitForUrl(LOGIN, "inventory");
         return new InventoryPage(driver).waitUntilLoaded();
     }
 
